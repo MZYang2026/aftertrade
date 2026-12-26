@@ -1,0 +1,6 @@
+/* App name and system permission messages (English) */
+CFBundleDisplayName = "AfterTrade";
+NSPhotoLibraryAddUsageDescription = "Save your generated AfterTrade card to Photos; only the image you tap Save on is written, your library is never read.";
+NSPhotoLibraryUsageDescription = "Choose one of your trading screenshots as the cover for today's AfterTrade card; the image stays on this device.";
+NSMicrophoneUsageDescription = "Hold to speak and record a note: your voice is transcribed on-device only, never uploaded or sent over the network.";
+NSSpeechRecognitionUsageDescription = "Transcribe what you say on-device to log your trading mood; audio is never uploaded or sent over the network.";

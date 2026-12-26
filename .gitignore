@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# WorkBuddy workspace metadata
+.workbuddy/
+
+# Flutter / Dart generated artifacts
+shoupan_card/build/
+shoupan_card/.dart_tool/
+shoupan_card/.flutter-plugins
+shoupan_card/.flutter-plugins-dependencies
+shoupan_card/.idea/
+shoupan_card/.metadata
+
+# iOS generated artifacts (run `pod install` after clone)
+shoupan_card/ios/.symlinks/
+shoupan_card/ios/Pods/
+shoupan_card/ios/Flutter/Generated.xcconfig
+shoupan_card/ios/Flutter/flutter_export_environment.sh
+shoupan_card/ios/Flutter/.last_build_id
+shoupan_card/ios/Flutter/ephemeral/
+shoupan_card/ios/build/
+
+# Intermediate screenshot captures (final composed shots are tracked)
+screenshots/appstore/raw-*.png
+
+# Unrelated draft
+推荐融合兴趣的App创意方向.miora

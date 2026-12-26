@@ -1,0 +1,6 @@
+/* App 名称与系统权限说明（简体中文） */
+CFBundleDisplayName = "盘后";
+NSPhotoLibraryAddUsageDescription = "把生成的盘后卡保存到相册；只写入你点击保存的那张图，不读取相册。";
+NSPhotoLibraryUsageDescription = "选一张自己的交易截图，作为当天盘后卡的封面；图片只保存在本机。";
+NSMicrophoneUsageDescription = "按住说话记一笔：用麦克风录下你说的话，只在手机端转成文字，不上传、不联网。";
+NSSpeechRecognitionUsageDescription = "把按住说的话在手机端转成文字，用来记下你的交易情绪；音频不上传、不联网。";

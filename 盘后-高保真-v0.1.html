@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>盘后 · 高保真界面 v0.1</title>
+<style>
+:root{
+  --paper:#F4EFE6; --card:#FCF9F3; --ink:#241F1A; --ink2:#7B7267; --ink3:#A79D8F;
+  --line:rgba(36,31,26,.10);
+  --e1:#7E92B6; --e2:#7FAE9E; --e3:#B5A992; --e4:#D6994B; --e5:#C0553F;
+}
+/* ---------- pattern assets (web 600px 压缩版) ---------- */
+.pat{background-size:cover;background-position:center;background-repeat:no-repeat}
+.pe1{background-image:url("assets/patterns/web/emotion-1.jpg")}
+.pe2{background-image:url("assets/patterns/web/emotion-2.jpg")}
+.pe3{background-image:url("assets/patterns/web/emotion-3.jpg")}
+.pe4{background-image:url("assets/patterns/web/emotion-4.jpg")}
+.pe5{background-image:url("assets/patterns/web/emotion-5.jpg")}
+.pf5{background-image:url("assets/patterns/web/feel-5.jpg")}
+.pf4{background-image:url("assets/patterns/web/feel-4.jpg")}
+.pf3{background-image:url("assets/patterns/web/feel-3.jpg")}
+.pf2{background-image:url("assets/patterns/web/feel-2.jpg")}
+.pf1{background-image:url("assets/patterns/web/feel-1.jpg")}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#DCD5C6;color:#241F1A;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+
+/* ---------- board head ---------- */
+.bh{max-width:1280px;margin:0 auto;padding:46px 40px 6px}
+.bh .k{font-size:12px;letter-spacing:3px;color:#7B7267}
+.bh h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:40px;font-weight:600;letter-spacing:1px;margin-top:10px}
+.bh h1 em{font-style:normal;font-size:15px;font-family:ui-monospace,"SF Mono",Menlo,monospace;color:#7B7267;margin-left:8px;letter-spacing:0}
+.bh p{font-size:13px;color:#7B7267;margin-top:6px}
+.sw{display:flex;align-items:center;gap:6px;margin-top:18px;flex-wrap:wrap}
+.sw i{width:15px;height:15px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.08)}
+.sw i.swp{width:30px;height:30px;border:none;box-shadow:0 0 0 1px rgba(36,31,26,.08)}
+.sw .swl{font-size:11px;color:#7B7267;margin:0 4px 0 14px}
+.sw .swl:first-child{margin-left:0}
+
+.board{display:flex;flex-wrap:wrap;justify-content:center;gap:64px 44px;padding:44px 28px 90px;max-width:1560px;margin:0 auto}
+.fw{width:392px;display:flex;flex-direction:column;align-items:center}
+.cap{margin-top:26px;font-size:12.5px;color:#4f483f;text-align:center;letter-spacing:.3px}
+.cap b{font-family:ui-monospace,"SF Mono",Menlo,monospace;color:#241F1A;margin-right:6px;font-weight:600}
+.cap span{color:#857c6e;display:block;margin-top:5px;font-size:11.5px}
+
+.phone{width:392px;height:846px;border-radius:58px;background:#F4EFE6;position:relative;overflow:hidden;
+  box-shadow:0 0 0 11px #17140f,0 0 0 12.5px #4a4338,0 34px 60px -24px rgba(0,0,0,.45)}
+.screen{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;padding:0 22px 30px}
+
+/* ---------- status bar ---------- */
+.status{display:flex;justify-content:space-between;align-items:center;height:56px;margin:0 -22px;padding:14px 30px 0;font-size:15px;font-weight:600;letter-spacing:.2px;position:relative;flex:none}
+.island{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:116px;height:33px;border-radius:20px;background:#15120f}
+.sys{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.bat{width:24px;height:12px;border:1.2px solid currentColor;border-radius:4px;position:relative;display:inline-block}
+.bat:after{content:"";position:absolute;left:2px;top:2px;width:13px;height:6px;border-radius:2px;background:currentColor}
+.status.light{color:#F4EFE6}
+
+/* ---------- shared ---------- */
+.home{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#241F1A;opacity:.9;z-index:9}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:92px;display:flex;justify-content:space-around;padding:18px 34px 0;background:linear-gradient(to top,#F4EFE6 62%,rgba(244,239,230,0));z-index:5}
+.ti{font-size:11px;color:#A79D8F;letter-spacing:.5px;height:24px;display:flex;align-items:center}
+.ti.on{color:#241F1A;font-weight:600}
+.fab{position:absolute;right:20px;bottom:100px;width:56px;height:56px;border-radius:50%;background:#241F1A;color:#F4EFE6;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:300;box-shadow:0 14px 24px -10px rgba(0,0,0,.5);z-index:6}
+.cta{height:52px;border-radius:26px;border:none;background:#211D18;color:#F4EFE6;font-size:15px;letter-spacing:2px;font-weight:500;font-family:inherit;width:100%}
+.hint{text-align:center;font-size:11px;color:#A79D8F;margin-top:10px;letter-spacing:.3px}
+
+/* ---------- 01 today ---------- */
+.hd-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.date{font-size:12.5px;color:var(--ink2);letter-spacing:.5px}
+.pill-streak{font-size:11px;color:var(--ink);background:#EDE6D8;border-radius:20px;padding:5px 10px}
+.hero{font-family:"Songti SC","STSong",serif;font-size:33px;font-weight:600;line-height:1.22;letter-spacing:.5px;margin-top:10px}
+.hero-sub{font-size:12.5px;color:#8A8173;margin-top:8px}
+.feel{margin-top:20px}
+.feel-hd{display:flex;justify-content:space-between;align-items:baseline}
+.feel-hd span{font-size:12px;color:var(--ink2);letter-spacing:1px}
+.feel-hd em{font-style:normal;font-size:11px;color:var(--ink3)}
+.feel-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.fb{height:68px;border:none;border-radius:16px;font-size:11px;font-family:inherit;font-weight:500;letter-spacing:1px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;position:relative}
+.fb i{width:36px;height:36px;border-radius:50%;display:block;opacity:.92;box-shadow:0 0 0 1px rgba(36,31,26,.05)}
+.fb span{line-height:1}
+.fb.t5{background:#F2DAD4;color:#A5352C}
+.fb.t4{background:#F6E3DE;color:#B26F63}
+.fb.t3{background:#ECE7DC;color:#8B8272}
+.fb.t2{background:#DCE8E0;color:#4E8069}
+.fb.t1{background:#CFE0D5;color:#3C7055}
+.fb.on{box-shadow:0 0 0 1.5px var(--ink),0 12px 18px -12px rgba(0,0,0,.45);background:#FAF6EE}
+.fb.on i{opacity:1;transform:scale(1.04)}
+.fb.on span{font-weight:700}
+.urge{margin-top:16px;height:128px;border-radius:28px;background:#211D18;color:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:0 24px 0 26px;border:none;text-align:left;font-family:inherit;position:relative;overflow:hidden;cursor:pointer}
+.urge-t{font-family:"Songti SC",serif;font-size:30px;font-weight:600;letter-spacing:1px}
+.urge-s{font-size:12px;color:rgba(244,239,230,.55);margin-top:8px;letter-spacing:.5px}
+.ring{width:74px;height:74px;border-radius:50%;border:1.5px solid rgba(244,239,230,.28);display:flex;align-items:center;justify-content:center;flex:none}
+.ring:after{content:"";width:16px;height:16px;border-radius:50%;background:var(--e4)}
+.ghosts{display:flex;gap:10px;margin-top:12px}
+.ghost{flex:1;height:44px;border-radius:15px;border:1px solid rgba(36,31,26,.14);background:transparent;font-size:13px;font-family:inherit;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.gdot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#4F8766}
+.tl-hd{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px}
+.tl-hd span{font-size:12px;color:var(--ink2);letter-spacing:1px}
+.tl-hd em{font-style:normal;font-size:11px;color:var(--ink3)}
+.tl{margin-top:4px;display:flex;flex-direction:column}
+.tli{display:flex;gap:12px;padding:11px 0;border-top:1px solid rgba(36,31,26,.08)}
+.tlt{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink3);width:38px;flex:none;padding-top:2px}
+.tlc{flex:1}
+.tlk{font-size:13.5px;line-height:1.45;color:var(--ink)}
+.k{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:6px;margin-right:6px;letter-spacing:.5px;background:#E9E2D3;color:#6E6657;vertical-align:1px}
+.k.red{background:#F0D5D1;color:#A5352C}
+.k.green{background:#D6E6DA;color:#3C7055}
+.tltags{display:flex;gap:5px;margin-top:6px}
+.tltags span{font-size:10.5px;color:#8A8173;border:1px solid rgba(36,31,26,.12);padding:2px 7px;border-radius:20px}
+
+/* ---------- 02 sheet ---------- */
+.scene{position:absolute;inset:0;background:#2C2620}
+.behind{padding:64px 26px 0;color:var(--paper);opacity:.28}
+.behind h2{font-family:"Songti SC",serif;font-size:33px;line-height:1.22;font-weight:600}
+.behind .b-sub{font-size:12.5px;margin-top:10px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FAF6EF;border-radius:30px 30px 0 0;padding:10px 22px 34px;box-shadow:0 -20px 40px rgba(0,0,0,.25)}
+.handle{display:block;width:36px;height:4px;border-radius:2px;background:#D8CFC0;margin:0 auto 14px}
+.sh-hd{display:flex;justify-content:space-between;align-items:center}
+.sh-hd span{font-size:16px;font-weight:600;letter-spacing:1px}
+.sh-hd em{font-style:normal;width:28px;height:28px;border-radius:50%;background:#EFE8DA;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--ink2)}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.types b{height:40px;border-radius:13px;border:1px solid rgba(36,31,26,.13);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;letter-spacing:1.5px;color:#5f574c}
+.types b.on{background:#211D18;color:var(--paper);border-color:#211D18;font-weight:600}
+.lab{font-size:11px;color:var(--ink3);letter-spacing:1.5px;margin-top:18px}
+.moods{display:flex;justify-content:space-between;margin-top:10px;padding:0 4px}
+.mo{display:flex;flex-direction:column;align-items:center;gap:7px;width:56px}
+.mo i{width:42px;height:42px;border-radius:50%;display:block;box-shadow:0 0 0 1px rgba(36,31,26,.06)}
+.mo span{font-size:11px;color:#8A8173}
+.mo.on i{box-shadow:0 0 0 3px #FAF6EF,0 0 0 4.5px var(--ink)}
+.mo.on span{color:var(--ink);font-weight:600}
+.input{margin-top:10px;background:#FFFDF8;border:1px solid rgba(36,31,26,.1);border-radius:18px;padding:12px 12px 12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.input span{font-size:14.5px;color:var(--ink);letter-spacing:.3px}
+.mic{width:36px;height:36px;border-radius:50%;background:#211D18;color:var(--paper);display:flex;align-items:center;justify-content:center;flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.tags b{font-size:12px;font-weight:500;padding:7px 13px;border-radius:20px;border:1px solid rgba(36,31,26,.13);color:#5f574c}
+.tags b.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tags b.add{color:var(--ink3);border-style:dashed}
+
+/* ---------- 03 review ---------- */
+.rv-top{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.rv-top span{font-size:12px;color:var(--ink2);letter-spacing:1px}
+.rv-top em{font-style:normal;width:30px;height:30px;border-radius:50%;background:#EDE6D8;display:flex;align-items:center;justify-content:center;color:var(--ink2);font-size:16px}
+.rv-prog{display:flex;gap:6px;margin-top:16px}
+.rv-prog i{flex:1;height:3px;border-radius:2px;background:rgba(36,31,26,.1)}
+.rv-prog i.on{background:var(--ink)}
+.rv-q{font-family:"Songti SC",serif;font-size:42px;font-weight:600;line-height:1.24;letter-spacing:1px;margin-top:28px}
+.rv-sub{font-size:12.5px;color:#8A8173;margin-top:10px}
+.emos{display:flex;justify-content:space-between;margin-top:32px;padding:0 2px}
+.emo{display:flex;flex-direction:column;align-items:center;gap:10px;width:60px}
+.emo i{width:56px;height:56px;border-radius:50%;display:block;box-shadow:0 0 0 1px rgba(36,31,26,.06)}
+.emo span{font-size:11.5px;color:#8A8173}
+.emo.on i{box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--ink)}
+.emo.on span{color:var(--ink);font-weight:600}
+.rv-fine{margin-top:22px;display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:#8A8173;align-self:flex-start;border:1px solid rgba(36,31,26,.1);padding:6px 12px;border-radius:20px}
+.rv-fine b{color:#3C7055;font-weight:600}
+.grow{flex:1}
+
+/* ---------- 03b review q5 ---------- */
+.q5-body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.q5-body .rv-q{margin-top:24px}
+.q5-sub{font-size:11.5px;color:#8A8173;margin-top:10px}
+.q5-recap{display:flex;align-items:center;gap:8px;margin-top:14px}
+.q5-recap i{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(36,31,26,.06)}
+.q5-recap span{font-size:11.5px;color:var(--ink2);letter-spacing:.5px}
+.qcard{background:#FCF9F3;border:1px solid rgba(36,31,26,.08);border-radius:20px;padding:12px 16px 8px;margin-top:10px}
+.qcard-hd{display:flex;justify-content:space-between;align-items:baseline}
+.qcard-hd b{font-size:12px;font-weight:600;letter-spacing:.8px;color:var(--ink)}
+.qcard-hd em{font-style:normal;font-size:10.5px;color:var(--ink3)}
+.q-score{display:flex;align-items:flex-end;height:52px;margin-top:6px}
+.q-score b{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:46px;font-weight:600;line-height:1;color:var(--ink)}
+.q-score small{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:var(--ink3);letter-spacing:.5px;margin-left:6px;padding-bottom:8px}
+.q-score span{margin-left:auto;font-size:13px;letter-spacing:1px;font-weight:500;color:var(--ink2);padding-bottom:9px}
+.q-bars{display:flex;align-items:center;height:32px;margin-top:4px}
+.q-bars i{flex:1;height:16px;margin:0 2px;border-radius:5px;background:#EDE6D8}
+.q-bars i.on{height:24px;background:rgba(214,153,75,.5)}
+.q-bars i.cur{height:24px;background:#D6994B}
+.q-note{padding:12px 15px 11px}
+.q-note-hd{display:flex;align-items:center;gap:8px}
+.q-note-hd b{font-size:12px;font-weight:600;letter-spacing:.8px;color:var(--ink)}
+.q-note-hd span{flex:1;font-size:10.5px;color:var(--ink3)}
+.q-paste{display:inline-flex;align-items:center;gap:4px;background:#EDE6D8;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:500;font-style:normal;color:var(--ink2);line-height:1.1}
+.q-note-text{font-size:14.5px;color:var(--ink);line-height:1.55;margin-top:8px;min-height:45px}
+.q-note-cnt{text-align:right;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;color:var(--ink3);margin-top:6px}
+.q-cover{display:flex;gap:14px;align-items:center;background:#FCF9F3;border:1px solid rgba(36,31,26,.08);border-radius:20px;padding:12px;margin-top:10px}
+.q-cover img{width:60px;height:80px;border-radius:12px;object-fit:cover;flex:none;background:#E9E2D3;display:block}
+.q-cover-info{flex:1;min-width:0}
+.q-ok{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;letter-spacing:.5px;color:var(--ink)}
+.q-ok i{width:14px;height:14px;border-radius:50%;background:#4F8766;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.q-cover-sub{font-size:11.5px;color:#8A8173;line-height:1.5;margin-top:4px}
+.q-cover-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.q-cover-btns b{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:500;letter-spacing:.5px;line-height:1.1;color:var(--ink);padding:6px 10px;border:1px solid rgba(36,31,26,.35);border-radius:20px}
+.q-cover-btns svg,.q-paste svg,.q-ok svg{display:block;flex:none}
+.q5-foot{margin-top:auto;padding-top:8px}
+.q5-foot .hint{margin-top:8px}
+
+/* ---------- 04 card ---------- */
+.pv-top{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.pv-top span{font-size:12.5px;color:var(--ink2);letter-spacing:.5px}
+.pv-top em{font-style:normal;font-size:11.5px;color:var(--ink3)}
+.card{width:314px;height:558px;margin:16px auto 0;border-radius:22px;background:#F2EADB;position:relative;overflow:hidden;padding:24px;display:flex;flex-direction:column;
+  box-shadow:0 30px 50px -26px rgba(20,16,10,.7),0 0 0 1px rgba(36,31,26,.06)}
+.c-top{display:flex;justify-content:space-between;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:1.5px;color:#8A8173;position:relative;z-index:2}
+.c-date{font-family:"Songti SC",serif;font-size:64px;font-weight:600;line-height:1;margin-top:14px;position:relative;z-index:2}
+.c-tag{font-size:12.5px;color:#5f574c;margin-top:8px;letter-spacing:2px;position:relative;z-index:2}
+.c-blob{position:absolute;right:-92px;top:64px;width:250px;height:250px;border-radius:50%;opacity:.96;box-shadow:0 0 0 1px rgba(36,31,26,.07)}
+.c-word{font-family:"Songti SC",serif;font-size:140px;font-weight:600;line-height:1;margin-top:26px;position:relative;z-index:2}
+.c-quote{font-family:"Songti SC",serif;font-size:19px;line-height:1.5;margin-top:6px;letter-spacing:.5px;position:relative;z-index:2;text-shadow:0 0 10px #F2EADB,0 0 3px #F2EADB}
+.c-line{height:1px;background:rgba(36,31,26,.15);margin-top:18px;position:relative;z-index:2}
+.c-meta{display:flex;margin-top:14px;position:relative;z-index:2}
+.c-meta div{flex:1}
+.c-meta b{display:block;font-family:"Songti SC",serif;font-size:20px;font-weight:600}
+.c-meta span{font-size:10.5px;color:#8A8173;letter-spacing:.5px;display:block;margin-top:3px}
+.c-foot{margin-top:auto;font-size:10px;letter-spacing:1.6px;color:#8A8173;position:relative;z-index:2}
+.pv-btns{display:flex;gap:12px;margin-top:18px;width:100%}
+.btn-o,.btn-d{flex:1;height:48px;border-radius:24px;font-size:14px;letter-spacing:2px;font-family:inherit;font-weight:500;cursor:pointer}
+.btn-o{background:transparent;border:1px solid rgba(36,31,26,.35);color:var(--ink)}
+.btn-d{background:#211D18;border:none;color:var(--paper)}
+
+/* ---------- 05 calendar ---------- */
+.h-serif{font-family:"Songti SC",serif;font-size:30px;font-weight:600;letter-spacing:1px}
+.seg{display:flex;background:#EBE4D6;border-radius:20px;padding:3px}
+.seg b{font-size:11px;padding:6px 11px;border-radius:16px;color:#8A8173;font-weight:500;letter-spacing:.5px}
+.seg b.on{background:#FCF9F3;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.mon-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
+.mon{font-family:"Songti SC",serif;font-size:20px;font-weight:600;letter-spacing:1px}
+.mon-nav{font-size:15px;color:var(--ink3);letter-spacing:8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.wd{font-size:11px;color:var(--ink3);text-align:center;height:16px;line-height:16px}
+.c{height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-family:ui-monospace,"SF Mono",Menlo,monospace;color:var(--ink);font-style:normal}
+.c.wk{color:#B8AE9E}
+.c.k1{background:#DCE3EE}.c.k2{background:#D8E7E0}.c.k3{background:#EAE1D0}.c.k4{background:#F1D8B9}.c.k5{background:#EAC5B8}
+.c.today{background:var(--e4);color:#2A1F12;font-weight:700;box-shadow:0 0 0 2px var(--ink)}
+.lgd{display:flex;justify-content:space-between;margin-top:18px;padding:0 12px}
+.lgd span{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:10.5px;color:#8A8173;letter-spacing:.5px}
+.lgd i{width:36px;height:36px;border-radius:50%;display:block;box-shadow:0 0 0 1px rgba(36,31,26,.06)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.st{background:var(--card);border:1px solid rgba(36,31,26,.07);border-radius:16px;padding:12px 14px}
+.st b{display:block;font-family:"Songti SC",serif;font-size:24px;font-weight:600}
+.st b small{font-size:12px;font-weight:400;font-family:"PingFang SC",sans-serif;color:#8A8173;margin-left:2px}
+.st span{font-size:11px;color:#8A8173;letter-spacing:1px;display:block;margin-top:2px}
+
+/* ---------- 06 positions ---------- */
+.pcard{background:var(--card);border:1px solid rgba(36,31,26,.07);border-radius:20px;padding:16px 16px 14px;margin-top:12px}
+.pc-hd{display:flex;justify-content:space-between;align-items:center}
+.pc-hd b{font-size:15px;letter-spacing:.5px}
+.bdg{font-size:10.5px;padding:3px 9px;border-radius:20px;letter-spacing:1px}
+.bdg.open{background:#F1E1BE;color:#7A5A18}
+.bdg.done{background:#E8E2D5;color:#8A8173}
+.blk{margin-top:12px}
+.lb{font-size:10.5px;letter-spacing:1.5px;color:var(--ink3)}
+.blk p{font-size:13.5px;line-height:1.55;margin-top:3px;color:var(--ink)}
+.pc-ft{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:1px;color:var(--ink3);margin-top:12px}
+.addb{margin-top:14px;height:50px;border:1px dashed rgba(36,31,26,.25);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink2);letter-spacing:1px}
+.note{font-size:11.5px;color:var(--ink3);text-align:center;margin-top:16px;letter-spacing:.3px}
+.chips{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
+.chips b{font-size:11.5px;font-weight:500;padding:6px 12px;border-radius:20px;border:1px solid rgba(36,31,26,.13);color:#5f574c}
+.chips b.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pc-tags{display:flex;gap:6px;margin-top:8px}
+.pc-tags span{font-size:10.5px;color:var(--ink2);border:1px solid rgba(36,31,26,.12);padding:2px 8px;border-radius:20px;letter-spacing:.5px}
+</style>
+</head>
+<body>
+
+<header class="bh">
+  <div class="k">盘后 · 交易情绪日记</div>
+  <h1>高保真界面 <em>v0.1</em></h1>
+  <p>Flutter · iOS 优先 · 无行情 · 无后端 · 纯本地</p>
+  <div class="sw">
+    <span class="swl">情绪图案</span><i class="pat pe1 swp" title="冷静"></i><i class="pat pe2 swp" title="轻松"></i><i class="pat pe3 swp" title="平静"></i><i class="pat pe4 swp" title="躁动"></i><i class="pat pe5 swp" title="上头"></i>
+    <span class="swl">体感图案</span><i class="pat pf5 swp" title="大涨"></i><i class="pat pf4 swp" title="小涨"></i><i class="pat pf3 swp" title="横盘"></i><i class="pat pf2 swp" title="小跌"></i><i class="pat pf1 swp" title="大跌"></i>
+    <span class="swl">纸与墨</span><i style="background:#F4EFE6"></i><i style="background:#241F1A"></i><i style="background:#D6994B"></i>
+  </div>
+</header>
+
+<main class="board">
+
+<!-- ============ 01 Today ============ -->
+<section class="fw">
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>9:41</span><i class="island"></i><span class="sys">5G<i class="bat"></i></span></div>
+
+      <div class="hd-row"><span class="date">12 月 16 日 · 周三</span><span class="pill-streak">连续记录 12 天</span></div>
+      <h2 class="hero">今天，<br>忍住了吗？</h2>
+      <p class="hero-sub">盘中记了 3 条 · 收盘后再花 5 分钟复盘</p>
+
+      <div class="feel">
+        <div class="feel-hd"><span>今日体感</span><em>点一下 · 不选也行</em></div>
+        <div class="feel-row">
+          <button class="fb t5"><i class="pat pf5"></i><span>大涨</span></button>
+          <button class="fb t4"><i class="pat pf4"></i><span>小涨</span></button>
+          <button class="fb t3"><i class="pat pf3"></i><span>横盘</span></button>
+          <button class="fb t2"><i class="pat pf2"></i><span>小跌</span></button>
+          <button class="fb t1 on"><i class="pat pf1"></i><span>大跌</span></button>
+        </div>
+      </div>
+
+      <button class="urge">
+        <div>
+          <div class="urge-t">手痒了？</div>
+          <div class="urge-s">先记下来，再决定</div>
+        </div>
+        <i class="ring"></i>
+      </button>
+
+      <div class="ghosts">
+        <button class="ghost"><i class="gdot"></i>忍住了</button>
+        <button class="ghost">随手记一句</button>
+      </div>
+
+      <div class="tl-hd"><span>今天 · 3 条</span><em>全部 ›</em></div>
+      <div class="tl">
+        <div class="tli">
+          <div class="tlt">09:47</div>
+          <div class="tlc">
+            <div class="tlk"><span class="k red">手痒</span>想追一下，但没动</div>
+            <div class="tltags"><span>追高</span><span>FOMO</span></div>
+          </div>
+        </div>
+        <div class="tli">
+          <div class="tlt">10:52</div>
+          <div class="tlc">
+            <div class="tlk"><span class="k green">忍住</span>把软件关了，去倒了杯水</div>
+            <div class="tltags"><span>按计划</span></div>
+          </div>
+        </div>
+        <div class="tli">
+          <div class="tlt">13:31</div>
+          <div class="tlc">
+            <div class="tlk"><span class="k">念头</span>跌成这样，是不是该抄底？</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tabbar"><div class="ti on">今日</div><div class="ti">沉淀</div><div class="ti">我</div></nav>
+      <div class="fab">＋</div>
+      <div class="home"></div>
+    </div>
+  </div>
+  <p class="cap"><b>01</b> 今日 · 盘中<span>体感 5 格 = 图案圆（选中描墨圈）+ 标签 · 手痒一个钮 · 时间线</span></p>
+</section>
+
+<!-- ============ 02 Quick record ============ -->
+<section class="fw">
+  <div class="phone">
+    <div class="scene">
+      <div class="status light"><span>9:41</span><i class="island"></i><span class="sys">5G<i class="bat"></i></span></div>
+      <div class="behind">
+        <h2>今天，<br>忍住了吗？</h2>
+        <p class="b-sub">盘中记了 3 条 · 收盘后再花 5 分钟复盘</p>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <i class="handle"></i>
+      <div class="sh-hd"><span>记一笔</span><em>×</em></div>
+
+      <div class="types"><b class="on">手痒</b><b>念头</b><b>做了</b><b>忍住</b></div>
+
+      <div class="lab">此刻的情绪</div>
+      <div class="moods">
+        <div class="mo"><i class="pat pe1"></i><span>冷静</span></div>
+        <div class="mo"><i class="pat pe2"></i><span>轻松</span></div>
+        <div class="mo"><i class="pat pe3"></i><span>平静</span></div>
+        <div class="mo on"><i class="pat pe4"></i><span>躁动</span></div>
+        <div class="mo"><i class="pat pe5"></i><span>上头</span></div>
+      </div>
+
+      <div class="lab">一句话</div>
+      <div class="input">
+        <span>又跌了，要不要割？</span>
+        <i class="mic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i>
+      </div>
+
+      <div class="lab">贴个标签</div>
+      <div class="tags"><b class="on">追高</b><b>FOMO</b><b>抄底</b><b>割肉</b><b>按计划</b><b class="add">＋</b></div>
+
+      <button class="cta" style="margin-top:20px">记下来</button>
+      <p class="hint">没想好也能记 · 之后可以再改</p>
+    </div>
+    <div class="home"></div>
+  </div>
+  <p class="cap"><b>02</b> 快速记录（底部弹层）<span>类型 / 情绪 / 一句话 / 标签，四步都有默认</span></p>
+</section>
+
+<!-- ============ 03 Review ============ -->
+<section class="fw">
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>9:41</span><i class="island"></i><span class="sys">5G<i class="bat"></i></span></div>
+
+      <div class="rv-top"><span>复盘 · 第 1 问 / 共 5 问</span><em>×</em></div>
+      <div class="rv-prog"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="rv-q">今天，<br>什么感觉？</div>
+      <p class="rv-sub">凭直觉，选最接近的那一档</p>
+
+      <div class="emos">
+        <div class="emo"><i class="pat pe1"></i><span>冷静</span></div>
+        <div class="emo"><i class="pat pe2"></i><span>轻松</span></div>
+        <div class="emo"><i class="pat pe3"></i><span>平静</span></div>
+        <div class="emo on"><i class="pat pe4"></i><span>躁动</span></div>
+        <div class="emo"><i class="pat pe5"></i><span>上头</span></div>
+      </div>
+
+      <div class="rv-fine">今日体感 <b>大跌</b></div>
+
+      <div class="lab">给今天一个词</div>
+      <div class="tags"><b class="on">忍</b><b>乱</b><b>熬</b><b>稳</b><b>空</b><b>慌</b><b class="add">＋</b></div>
+
+      <div class="grow"></div>
+      <button class="cta">下一步</button>
+      <p class="hint">跳过这一问</p>
+      <div class="home"></div>
+    </div>
+  </div>
+  <p class="cap"><b>03</b> 复盘向导 · 第 1 问<span>情绪 = 56px 图案圆，选中加双环 · 任何一屏都能跳过</span></p>
+</section>
+
+<!-- ============ 03b Review · Q5 ============ -->
+<section class="fw">
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>9:41</span><i class="island"></i><span class="sys">5G<i class="bat"></i></span></div>
+
+      <div class="rv-top"><span>复盘 · 第 5 问 / 共 5 问</span><em>×</em></div>
+      <div class="rv-prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+
+      <div class="q5-body">
+        <h2 class="rv-q">最后，<br>再留点什么？</h2>
+        <p class="q5-sub">打个分 · 贴段话 · 放张截图当封面 —— 都选填，不填也能封存</p>
+
+        <div class="q5-recap"><i class="pat pe4"></i><span>今天：躁动 · 忍 · 守住了</span></div>
+
+        <div class="qcard">
+          <div class="qcard-hd"><b>给今天打个分</b><em>再点一下取消</em></div>
+          <div class="q-score"><b>7</b><small>/ 10</small><span>还行</span></div>
+          <div class="q-bars">
+            <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <div class="qcard q-note">
+          <div class="q-note-hd">
+            <b>贴一段话</b><span>选填 · 最多 80 字</span>
+            <em class="q-paste"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M19 2h-4.18C14.4.84 13.3 0 12 0S9.6.84 9.18 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H5V4h2v3h10V4h2v16z"/></svg>粘贴</em>
+          </div>
+          <p class="q-note-text">群里都在喊抄底。我把软件关了，去倒了杯水。</p>
+          <div class="q-note-cnt">21 / 80</div>
+        </div>
+
+        <div class="q-cover">
+          <img src="shoupan_card/assets/previews/demo_cover.png" alt="封面截图">
+          <div class="q-cover-info">
+            <div class="q-ok"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></i>封面已放好</div>
+            <p class="q-cover-sub">封存后会贴在盘后卡右上角，<br>可以先调整取景，不想留了随时移除</p>
+            <div class="q-cover-btns">
+              <b>换一张</b>
+              <b><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M17 15h2V7c0-1.1-.9-2-2-2H9v2h8v8zM7 17V1H5v4H1v2h4v10c0 1.1.9 2 2 2h10v4h2v-4h4v-2H7z"/></svg>调整取景</b>
+              <b>移除</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q5-foot">
+        <button class="cta">封存今天</button>
+        <p class="hint">跳过，直接封存</p>
+      </div>
+      <div class="home"></div>
+    </div>
+  </div>
+  <p class="cap"><b>03b</b> 复盘向导 · 第 5 问（选填）<span>打分 = 10 格刻度条（选中用当天情绪色）· 一段话带粘贴键 · 截图封面（换一张 / 调整取景 / 移除）</span></p>
+</section>
+
+<!-- ============ 04 Closing card ============ -->
+<section class="fw">
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>9:41</span><i class="island"></i><span class="sys">5G<i class="bat"></i></span></div>
+
+      <div class="pv-top"><span>‹ 复盘完成</span><em>12 月 16 日</em></div>
+
+      <div class="card">
+        <div class="c-top"><span>盘后卡</span><span>No.0012</span></div>
+        <div class="c-date">12.16</div>
+        <div class="c-tag">周三 · 大跌</div>
+        <div class="c-blob pat pe4"></div>
+        <div class="c-word">忍</div>
+        <div class="c-quote">又跌了。没割，也没加。</div>
+        <div class="c-line"></div>
+        <div class="c-meta">
+          <div><b>3</b><span>盘中记录</span></div>
+          <div><b>2</b><span>忍住了</span></div>
+          <div><b>守</b><span>纪律</span></div>
+        </div>
+        <div class="c-foot">盘后 · 交易情绪日记</div>
+      </div>
+
+      <div class="pv-btns"><button class="btn-o">存相册</button><button class="btn-d">分享</button></div>
+      <p class="hint">底部署名默认带上，可在设置里关掉</p>
+      <div class="home"></div>
+    </div>
+  </div>
+  <p class="cap"><b>04</b> 盘后卡 · 9:16<span>右上大圆 = 当天情绪图案（躁动），大字 = 一个词，一行 = 一句话</span></p>
+</section>
+
+<!-- ============ 05 Calendar ============ -->
+<section class="fw">
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>9:41</span><i class="island"></i><span class="sys">5G<i class="bat"></i></span></div>
+
+      <div class="hd-row">
+        <h2 class="h-serif">沉淀</h2>
+        <div class="seg"><b class="on">按情绪</b><b>按体感</b></div>
+      </div>
+
+      <div class="mon-row"><span class="mon">2026 年 12 月</span><span class="mon-nav">‹　›</span></div>
+
+      <div class="cal">
+        <div class="wd">一</div><div class="wd">二</div><div class="wd">三</div><div class="wd">四</div><div class="wd">五</div><div class="wd">六</div><div class="wd">日</div>
+        <i class="c"></i><i class="c k4">1</i><i class="c k3">2</i><i class="c k5">3</i><i class="c k2">4</i><i class="c wk">5</i><i class="c wk">6</i>
+        <i class="c k1">7</i><i class="c k4">8</i><i class="c k3">9</i><i class="c k5">10</i><i class="c k2">11</i><i class="c wk">12</i><i class="c wk">13</i>
+        <i class="c k3">14</i><i class="c k4">15</i><i class="c today">16</i><i class="c">17</i><i class="c">18</i><i class="c wk">19</i><i class="c wk">20</i>
+        <i class="c">21</i><i class="c">22</i><i class="c">23</i><i class="c">24</i><i class="c">25</i><i class="c wk">26</i><i class="c wk">27</i>
+        <i class="c">28</i><i class="c">29</i><i class="c">30</i><i class="c">31</i><i class="c"></i><i class="c"></i><i class="c"></i>
+      </div>
+
+      <div class="lgd">
+        <span><i class="pat pe1"></i>冷静</span>
+        <span><i class="pat pe2"></i>轻松</span>
+        <span><i class="pat pe3"></i>平静</span>
+        <span><i class="pat pe4"></i>躁动</span>
+        <span><i class="pat pe5"></i>上头</span>
+      </div>
+
+      <div class="stats">
+        <div class="st"><b>12<small>天</small></b><span>本月记录</span></div>
+        <div class="st"><b>9<small>次</small></b><span>忍住了</span></div>
+        <div class="st"><b>2<small>次</small></b><span>破戒</span></div>
+        <div class="st"><b>8<small>篇</small></b><span>完整复盘</span></div>
+      </div>
+
+      <nav class="tabbar"><div class="ti">今日</div><div class="ti on">沉淀</div><div class="ti">我</div></nav>
+      <div class="home"></div>
+    </div>
+  </div>
+  <p class="cap"><b>05</b> 沉淀 · 日历<span>格子太小只铺色块，下方图例用图案圆 · 可切「按体感」</span></p>
+</section>
+
+<!-- ============ 06 Positions ============ -->
+<section class="fw">
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>9:41</span><i class="island"></i><span class="sys">5G<i class="bat"></i></span></div>
+
+      <div class="hd-row">
+        <h2 class="h-serif">决策日志</h2>
+        <span style="font-size:20px;color:var(--ink);line-height:1">＋</span>
+      </div>
+      <p class="hero-sub" style="margin-top:8px">只记你为什么买、打算怎么卖。不显示盈亏。</p>
+      <div class="chips"><b class="on">全部</b><b>股票</b><b>基金</b><b>商品</b><b>加密</b><b>＋</b></div>
+
+      <div class="pcard">
+        <div class="pc-hd"><b>600519 贵州茅台</b><span class="bdg open">持有中</span></div>
+        <div class="pc-tags"><span>中国内地</span><span>股票</span></div>
+        <div class="blk"><div class="lb">为什么买</div><p>消费龙头回调到位，年报前不打算动。</p></div>
+        <div class="blk"><div class="lb">打算怎么卖</div><p>跌破 1650 走，或者涨 20% 先卖一半。</p></div>
+        <div class="pc-ft">2026.11.03 记</div>
+      </div>
+
+      <div class="pcard">
+        <div class="pc-hd"><b>BTC 比特币</b><span class="bdg done">已了结</span></div>
+        <div class="pc-tags"><span>全球</span><span>加密资产</span></div>
+        <div class="blk"><div class="lb">为什么买</div><p>群里都在喊 10 万，怕错过。</p></div>
+        <div class="blk"><div class="lb">了结 · 什么感觉</div><p>追高被套，第三天才割，难受。</p></div>
+        <div class="pc-ft">2026.09.18 记</div>
+      </div>
+
+      <div class="addb">＋ 记一笔想法</div>
+      <p class="note">股票 · 基金 · 债券 · 黄金 · 外汇 · 加密 · 衍生品 —— 国内国外都能记。</p>
+
+      <nav class="tabbar"><div class="ti">今日</div><div class="ti">沉淀</div><div class="ti on">我</div></nav>
+      <div class="home"></div>
+    </div>
+  </div>
+  <p class="cap"><b>06</b> 我 › 决策日志<span>每条带「市场 + 资产类别」两个标签，顶部按类别筛选</span></p>
+</section>
+
+</main>
+</body>
+</html>
