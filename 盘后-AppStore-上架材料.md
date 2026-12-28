@@ -18,8 +18,8 @@
 | 定价 | 免费（v1 无内购、无订阅、无广告） |
 | 关键词（中） | 复盘,炒股日记,交易心理,管住手,追涨杀跌,情绪,自选,交易日志,纪律,股票日记,投资日志,ETF,手痒,情绪管理,仓位管理,盘后,复盘日记,交易纪律,投资情绪,情绪记录,基金日记,复盘模板 |
 | 关键词（英） | journal,trading,mood,discipline,review,stocks,etf,investing,paper trading,impulse,stock journal |
-| 隐私政策 URL | 待上传 `盘后-隐私政策.html` → 任意静态托管（GitHub Pages / COS / 自建） |
-| 支持网址 / 营销网址 | 同目录托管 `盘后-产品页面.html` 与 `盘后-技术支持页面.html`，三页互链 |
+| 隐私政策 URL | `https://mzyang2026.github.io/aftertrade/privacy.html`（已上线，HTTP 200） |
+| 支持网址 / 营销网址 | 支持 `https://mzyang2026.github.io/aftertrade/support.html`；营销 `https://mzyang2026.github.io/aftertrade/product.html`（三页互链） |
 | 版本号 | 1.0.0（build 1） |
 | Bundle ID | `com.mingzheyang.aftertrade`（2026-12-27 定稿并已打包上传，ASC App ID 6852448983） |
 | 支持设备 | iPhone only（9:16 竖版卡面与截图均按 iPhone 设计，未做 iPad 适配与测试） |
@@ -40,9 +40,9 @@
 | 描述 | 见 §2 |
 | What's New | 见 §2.4（首版写「首个版本」） |
 | 关键词 | 见 §0 |
-| 支持网址 | `https://___/panhou-support`（`盘后-技术支持页面.html`；也可链到产品页） |
-| 营销网址 | `https://___/panhou-product`（`盘后-产品页面.html`，可空） |
-| 隐私政策网址 | `https://___/panhou-privacy` |
+| 支持网址 | `https://mzyang2026.github.io/aftertrade/support.html`（`盘后-技术支持页面.html`；也可链到产品页） |
+| 营销网址 | `https://mzyang2026.github.io/aftertrade/product.html`（`盘后-产品页面.html`，可空） |
+| 隐私政策网址 | `https://mzyang2026.github.io/aftertrade/privacy.html` |
 | 版权 | `© 2026 ___` |
 | 分类 | 效率 / Productivity |
 | 分级 | 4+ |
@@ -275,15 +275,15 @@ Log the urge before you act. 3 seconds during the session, 5 minutes after the c
 
 ## 4. 对外网页（隐私政策 / 产品页 / 技术支持页）
 
-三页均为**自包含单文件 HTML**（logo 与产品页截图已内嵌，无外部 CDN/字体依赖），中英双语、视觉同源、顶部导航互链，可直接上传到任意静态空间（GitHub Pages / COS / 自建站点），放在同一目录下即可：
+三页均为**自包含单文件 HTML**（logo 与产品页截图已内嵌，无外部 CDN/字体依赖），中英双语、视觉同源、顶部导航互链。已通过 `shoupan_card/scripts/prepare_site.py` 生成英文路径副本放于 `docs/`，并托管在 GitHub Pages（仓库 `MZYang2026/aftertrade`，公开，`main` 分支 `/docs`）：
 
-| 文件 | 用途 | App Store Connect 字段 |
+| 文件 | 线上网址 | App Store Connect 字段 |
 |---|---|---|
-| `盘后-隐私政策.html` | 中英隐私政策，与 App 内「我 › 设置 › 隐私政策」一致 | 隐私政策网址 |
-| `盘后-产品页面.html` | 产品介绍页：三个「不做」、一天四步、功能清单、适合/不适合、基本信息 | 支持网址 / 营销网址 |
-| `盘后-技术支持页面.html` | 9 条 FAQ + 故障速查表 + 反馈模板 + 服务边界（不含诊断数据收集） | 支持网址 |
+| `docs/privacy.html`（源 `盘后-隐私政策.html`） | `https://mzyang2026.github.io/aftertrade/privacy.html` | 隐私政策网址 |
+| `docs/product.html`（源 `盘后-产品页面.html`） | `https://mzyang2026.github.io/aftertrade/product.html` | 营销网址 / 支持网址 |
+| `docs/support.html`（源 `盘后-技术支持页面.html`） | `https://mzyang2026.github.io/aftertrade/support.html` | 支持网址 |
 
-**上线前需替换的占位**：`盘后-产品页面.html` 中的 `___APP_STORE_URL___`（下载按钮链接）、`盘后-技术支持页面.html` 中的 `___SUPPORT_EMAIL___`（支持邮箱）；§1 的「隐私政策网址 / 支持网址」填实际托管 URL。
+占位符已替换：`___APP_STORE_URL___` → `https://apps.apple.com/app/id6852448983`，`___SUPPORT_EMAIL___` → `aurelight@163.com`。三页及首页均实测 HTTP 200，无残留占位符。
 - App 内也可离线查看该页 —— 审核员即使断网也能看到。
 - 备案（§8）通常也要求一份可访问的隐私政策，用同一个 URL 即可。
 
@@ -477,7 +477,7 @@ App Store Connect 的「App 备案信息」一栏，才能提交中国区审核�
 - [ ] 名称 / 副标题 / 描述 / 关键词 / What's New（中 + 英）；推广文本可选，可留空或用 §2.5 成稿
 - [ ] App Privacy 问卷全选「未收集」
 - [ ] 分类「效率」、分级 4+
-- [ ] 隐私政策 URL 已上线可访问；产品页下载链接 `___APP_STORE_URL___` 与支持页邮箱 `___SUPPORT_EMAIL___` 已替换
+- [x] 隐私政策 URL 已上线可访问（`https://mzyang2026.github.io/aftertrade/privacy.html`）；产品页下载链接与支持页邮箱已替换
 - [ ] 审核备注已粘贴（§5）
 - [ ] 联系方式（邮箱 + 电话）+ 演示账号：**本 App 无账号**，此项按「不需要」处理并注明
 - [ ] App 备案号已拿到并填入
