@@ -709,3 +709,12 @@
   - `盘后-产品页面.html`：中英双语产品介绍页（三个「不做」、一天四步、功能清单、适合/不适合、基本信息），自包含单文件（内嵌 logo 与 4 张实机截图缩略图）。
   - `盘后-技术支持页面.html`：中英双语技术支持页（9 条 FAQ、故障速查表、反馈模板、服务边界），自包含单文件（内嵌 logo）。
   - 与 `盘后-隐私政策.html` 三页统一纸墨视觉、顶部导航互链，可同目录直接托管；上线前替换 `___APP_STORE_URL___` 与 `___SUPPORT_EMAIL___`。
+
+### 16.27 真机反馈修复：卡面大字随系统字号放大被裁（2026-12-27）
+- **现象**（真机反馈）：「全部记录 › 卡片墙」里「追 / 等 / 稳 / 冲」等大字显示不完整。
+- **复现**：iPhone 16 Pro Max 模拟器把系统文字大小调到最大（`accessibility-extra-extra-extra-large`，约 2.35 倍）后进入卡片墙——卡面内所有文字随系统字号放大，大字（基准 140 版心）被固定 `SizedBox(height: 140)` 裁掉下半截，卡片底部溢出 21px（`BOTTOM OVERFLOWED BY 21 PIXELS`）；默认字号下正常。根因：`ClosingCard` 是固定版式印刷品（314×558 基准等比缩放），但内部 `Text` 仍继承系统 `textScaler`。
+- **修复**：
+  - `lib/widgets/closing_card.dart`：`ClosingCard.build` 外层包 `MediaQuery.withNoTextScaling`，卡面内部日期 / 大字 / quote / 元信息 / 签名一律按基准字号渲染，不再受系统字号影响（今日页、卡片墙、查看页、分享页全部复用，一处修全端生效）。
+  - `lib/features/today/card_wall.dart`：卡片下方说明行仍允许跟随系统字号（尊重可读性需求），网格 `mainAxisExtent` 改为 `cardHeight + 8 + captionHeight`，`captionHeight = textScaler.scale(10.5) * 1.3`（clamp 18–76）；默认字号下仍为 18（与原版一致）。
+- **测试**：`test/closing_card_word_layout_test.dart` 新增 2 项（系统字号 2.35 倍下卡面不溢出、大字仍为 140 基准；卡片墙网格按字号留高不溢出），`flutter test` **134 项全过**，`flutter analyze` 0 issue。
+- **验证**：模拟器超大字号下截图确认「追 / 等 / 稳 / 冲」完整显示、无溢出；默认字号重新截图覆盖 `screenshots/card-wall.png`；修复后 Release 包（`flutter build ios --release`，30.4 MB）已通过 `devicectl` 安装到真机 Golden Snitch。

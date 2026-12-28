@@ -21,7 +21,8 @@
 | 隐私政策 URL | 待上传 `盘后-隐私政策.html` → 任意静态托管（GitHub Pages / COS / 自建） |
 | 支持网址 / 营销网址 | 同目录托管 `盘后-产品页面.html` 与 `盘后-技术支持页面.html`，三页互链 |
 | 版本号 | 1.0.0（build 1） |
-| Bundle ID | 当前工程为 `com.shoupan.shoupanCard`；如想与新名字对齐可改 `com.shoupan.aftertrade`（**建议在首次上传前定稿**，见 §10） |
+| Bundle ID | `com.mingzheyang.aftertrade`（2026-12-27 定稿并已打包上传，ASC App ID 6852448983） |
+| 支持设备 | iPhone only（9:16 竖版卡面与截图均按 iPhone 设计，未做 iPad 适配与测试） |
 | 截图 | 6 张 × 2 语言 × 3 档尺寸 = 36 张，见 §3 |
 | App 图标 | `盘后-App图标-1024.png`（用户提供的金色 logo，RGB 无 alpha；已同步 iOS 全尺寸） |
 
@@ -202,6 +203,22 @@ AfterTrade card a day. Everything stays on your device — no account, no ads, n
 
 ---
 
+### 2.5 推广文本（Promotional Text，可选）
+
+> App Store Connect 中「推广文本」是**可选字段**（上限 170 字符），可留空；显示在描述上方，且**上线后无需提交新版本即可修改**。若后台看到该栏为空，直接留空不影响提审；需要填的话用下面成稿（中英各一套，已核对字数）。
+
+**中文（70 字符）**
+```
+管不住手的时候，先记一笔。盘中 3 秒记下冲动，收盘后 5 分钟复盘，生成一张竖版盘后卡。只记情绪和纪律，不记盈亏，不接行情，数据只在本机。
+```
+
+**English (160 characters)**
+```
+Log the urge before you act. 3 seconds during the session, 5 minutes after the close, one vertical card a day. Mood and discipline only, no P&L, on device only.
+```
+
+---
+
 ## 3. App Store 截图（6 张 × 中英 × 3 档尺寸 = 36 张）
 
 出图脚本已就绪：`shoupan_card/scripts/capture_appstore_shots.sh` 采集原始屏（12 张），
@@ -242,6 +259,17 @@ AfterTrade card a day. Everything stays on your device — no account, no ads, n
 - 尺寸：6.7" = 1290 × 2796；6.9" = 1320 × 2868；6.5" = 1242 × 2688。**三档都要传**（App Store Connect 各档独立上传）。
 - 顶部文案区是设计的一部分（合成时绘制），不是系统 UI，别再在 Photoshop 里改。
 - 画面内容取自 App 实机渲染，不做后期美化、不加假数据效果。
+
+### 3.4 横屏截屏与产品页面标题素材（2026-12-28 补充）
+
+| 目录 | 尺寸 | 张数 | 用途 |
+|---|---|---|---|
+| `screenshots/appstore/landscape-2556x1179/` | 2556 × 1179 | 12（中英各 6） | App 预览和截屏（横屏档） |
+| `screenshots/appstore/creative-3840x1646/` | 3840 × 1646 | 2（中英各 1） | 标题和搜索结果（21:9 产品页面标题） |
+
+- 复跑：在 `shoupan_card/` 下执行 `python3 scripts/compose_extra_assets.py`，自动校验尺寸与 RGB 无 alpha。
+- **3840×1646 安全区**：Apple 官方 Art Safe Area 为 `1646×661 @ (x:1097, y:493)`，标题文案、小 logo 与盘后卡主体均收敛在安全区内；安全区外仅放渐变与氛围图形。PNG 无透明通道，不含价格 / URL / 版权符号 / Apple 荣誉标识。
+- 横屏档沿用与竖屏档一致的 6 屏顺序、实机画面与纸感配色：`01-mood` / `02-quick` / `03-wizard` / `04-card` / `05-wheel` / `06-privacy`，英文版加 `-en` 后缀。
 
 ---
 
@@ -400,7 +428,7 @@ ICP 备案 / APP 备案（各省通信管理局），由开发者账号主体提
 | # | 材料 | 说明 |
 |---|---|---|
 | 1 | 开发者主体证明 | 企业：营业执照；个人：身份证 + 实名认证 |
-| 2 | APP 名称与包名 | 盘后 / `com.shoupan.aftertrade`（须与提审一致） |
+| 2 | APP 名称与包名 | 盘后 / `com.mingzheyang.aftertrade`（须与提审一致） |
 | 3 | APP 功能说明 | 可直接引用本文 §2.1 描述 + §5.1 审核备注 |
 | 4 | 隐私政策 URL | 同 §4 |
 | 5 | 域名备案（ICP） | 若隐私政策页托管在自己的域名下，需先完成 ICP 备案；用 GitHub Pages / 对象存储可省这一步 |
@@ -428,10 +456,10 @@ App Store Connect 的「App 备案信息」一栏，才能提交中国区审核�
 
 **代码 / 配置**
 
-- [ ] Bundle ID 定稿：保持 `com.shoupan.shoupanCard` 也可（对过审无影响）；若改 `com.shoupan.aftertrade` 需同步 Xcode target、App Store Connect、TestFlight，且**必须在首次上传前**改完（建档后改 = 新建 App）
+- [x] Bundle ID 定稿：`com.mingzheyang.aftertrade`（Xcode Runner / RunnerTests、ASC App 6852448983、分发 profile `AfterTrade App Store` 已同步）
 - [ ] `CFBundleDisplayName` = 盘后 / AfterTrade（已改：zh-Hans.lproj + en.lproj + Info.plist）
 - [ ] 版本号 1.0.0 (build 1)，`pubspec.yaml` 的 `version:` 与 Xcode `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` 一致
-- [ ] Release 签名证书 + Provisioning Profile（Distribution / App Store），开了「自动管理签名」也要确认 Team 正确
+- [x] Release 签名证书 + Provisioning Profile：`Apple Distribution: mingzhe yang (M33U5CZPHL)` + `AfterTrade App Store`（`com.mingzheyang.aftertrade`，有效期至 2027-02-02）
 - [ ] `flutter build ipa --release` 通过；`flutter analyze` 0 issue；`flutter test` 全绿
 - [ ] `PrivacyInfo.xcprivacy` 已在 Runner Resources 里（已确认打进 App 包）
 - [ ] iOS 权限文案中英两套完整（`zh-Hans.lproj/InfoPlist.strings` + `en.lproj/InfoPlist.strings`）
@@ -446,7 +474,7 @@ App Store Connect 的「App 备案信息」一栏，才能提交中国区审核�
 
 **后台填写**
 
-- [ ] 名称 / 副标题 / 描述 / 关键词 / What's New（中 + 英）
+- [ ] 名称 / 副标题 / 描述 / 关键词 / What's New（中 + 英）；推广文本可选，可留空或用 §2.5 成稿
 - [ ] App Privacy 问卷全选「未收集」
 - [ ] 分类「效率」、分级 4+
 - [ ] 隐私政策 URL 已上线可访问；产品页下载链接 `___APP_STORE_URL___` 与支持页邮箱 `___SUPPORT_EMAIL___` 已替换
@@ -474,3 +502,4 @@ App Store Connect 的「App 备案信息」一栏，才能提交中国区审核�
 > 改名影响：iOS 显示名、分享卡署名、隐私政策正文、备份文件名、英文词典、测试断言、PRD 与真机清单文案、中英双套产品页与技术支持页。
 > 已全部同步（`flutter analyze` 0 issue，`flutter test` 132 项全过）。
 > 2026-12-26 补：引导页顶部品牌位与 `english_preview.dart` 标题的「盘后卡」也修正为「盘后」；App 图标采用用户提供的金色 logo（原文件 `盘后-logo-原始.png`，处理脚本 `scripts/generate_app_icon.py`，1024 RGB 无 alpha）。
+> 2026-12-27 补：Bundle ID 定稿为 `com.mingzheyang.aftertrade`（ASC App ID 6852448983）；设备范围收为 iPhone only（缺 iPad Pro 167×167 图标，且版式与截图均为 iPhone 竖版）；iOS 分发 profile `AfterTrade App Store` 已创建，1.0.0 (1) IPA 已上传 App Store Connect。

@@ -76,44 +76,49 @@ class ClosingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scale = width / _baseWidth;
-    return Container(
-      width: width,
-      height: _baseHeight * scale,
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: Paper.cardPaper,
-        borderRadius: BorderRadius.circular(22 * scale),
-        boxShadow: !shadow
-            ? null
-            : const [
-                BoxShadow(
-                  color: Color(0x73201610),
-                  blurRadius: 36,
-                  offset: Offset(0, 18),
-                ),
-              ],
-      ),
-      child: FittedBox(
-        fit: BoxFit.contain,
-        child: SizedBox(
-          width: _baseWidth,
-          height: _baseHeight,
-          child: _CardFace(
-            date: date,
-            mood: mood,
-            feel: feel,
-            word: word,
-            quote: quote,
-            records: records,
-            held: held,
-            discipline: discipline,
-            cardNo: cardNo,
-            score: score,
-            note: note,
-            coverBytes: coverBytes,
-            coverCrop: coverCrop,
-            showSignature: showSignature,
-            signature: signature ?? l10n('盘后 · 交易情绪日记'),
+    // 卡面是固定版式的「印刷品」：内部文字一律不跟随系统字号缩放。
+    // 否则系统字号调大时，日期 / 大字（追、等、稳、冲…）会被固定 140 版心与
+    // 底部 558 基准高度裁切、溢出（真机反馈：卡片墙大字显示不全）。
+    return MediaQuery.withNoTextScaling(
+      child: Container(
+        width: width,
+        height: _baseHeight * scale,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: Paper.cardPaper,
+          borderRadius: BorderRadius.circular(22 * scale),
+          boxShadow: !shadow
+              ? null
+              : const [
+                  BoxShadow(
+                    color: Color(0x73201610),
+                    blurRadius: 36,
+                    offset: Offset(0, 18),
+                  ),
+                ],
+        ),
+        child: FittedBox(
+          fit: BoxFit.contain,
+          child: SizedBox(
+            width: _baseWidth,
+            height: _baseHeight,
+            child: _CardFace(
+              date: date,
+              mood: mood,
+              feel: feel,
+              word: word,
+              quote: quote,
+              records: records,
+              held: held,
+              discipline: discipline,
+              cardNo: cardNo,
+              score: score,
+              note: note,
+              coverBytes: coverBytes,
+              coverCrop: coverCrop,
+              showSignature: showSignature,
+              signature: signature ?? l10n('盘后 · 交易情绪日记'),
+            ),
           ),
         ),
       ),

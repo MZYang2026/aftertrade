@@ -118,6 +118,12 @@ class _CardWallViewState extends State<CardWallView> {
         // 两列：左右各留 22，卡片按 314×558 等比缩放
         final cardWidth = (constraints.maxWidth - 44 - gap) / 2;
         final cardHeight = cardWidth * ClosingCard.aspectRatio;
+        // 卡片下方说明行跟随系统字号放大，网格高度按放大后的行高留足（默认 18）
+        final captionHeight =
+            (MediaQuery.textScalerOf(context).scale(10.5) * 1.3).clamp(
+              18.0,
+              76.0,
+            );
         return GridView.builder(
           key: const ValueKey('card-wall-grid'),
           physics: const BouncingScrollPhysics(
@@ -128,8 +134,8 @@ class _CardWallViewState extends State<CardWallView> {
             crossAxisCount: 2,
             crossAxisSpacing: gap,
             mainAxisSpacing: 20,
-            // 卡片 + 8 间距 + 18 说明行
-            mainAxisExtent: cardHeight + 26,
+            // 卡片 + 8 间距 +（随字号伸缩的）说明行
+            mainAxisExtent: cardHeight + 8 + captionHeight,
           ),
           itemCount: reviewed.length,
           itemBuilder: (context, index) {
